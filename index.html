@@ -12,8 +12,8 @@
     --gold: #c9a24b;
     --gold-light: #e5c675;
     --gold-dark: #8c6b22;
-    --bg-main: #eef3f4;
-    --card-bg: rgba(255, 255, 255, 0.92);
+    --bg-main: #dce8ea;
+    --card-bg: rgba(255, 255, 255, 0.72);
     --text-dark: #102a2e;
     --text-muted: #4a686d;
     --border-soft: rgba(14, 79, 88, 0.14);
@@ -43,10 +43,13 @@
     position: fixed;
     inset: 0;
     z-index: 0;
-    opacity: 0.42;
+    opacity: 0.82;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230e4f58' stroke-width='0.9' stroke-opacity='0.22'%3E%3Cpolygon points='60,5 76,44 115,60 76,76 60,115 44,76 5,60 44,44'/%3E%3Cpolygon points='60,18 89,31 102,60 89,89 60,102 31,89 18,60 31,31'/%3E%3Crect x='36' y='36' width='48' height='48'/%3E%3Crect x='36' y='36' width='48' height='48' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 120px 120px;
+    background-image:
+      radial-gradient(circle at 18% 18%, rgba(201, 162, 75, 0.14), transparent 46%),
+      radial-gradient(circle at 82% 82%, rgba(14, 79, 88, 0.14), transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none'%3E%3Cpolygon points='70,4 89,51 136,70 89,89 70,136 51,89 4,70 51,51' stroke='%230e4f58' stroke-width='1.35' stroke-opacity='0.34'/%3E%3Cpolygon points='70,20 105,35 120,70 105,105 70,120 35,105 20,70 35,35' stroke='%238c6b22' stroke-width='1.15' stroke-opacity='0.30'/%3E%3Crect x='42' y='42' width='56' height='56' stroke='%230e4f58' stroke-width='1.1' stroke-opacity='0.26'/%3E%3Crect x='42' y='42' width='56' height='56' transform='rotate(45 70 70)' stroke='%230e4f58' stroke-width='1.1' stroke-opacity='0.26'/%3E%3Ccircle cx='70' cy='70' r='20' stroke='%238c6b22' stroke-width='1.2' stroke-opacity='0.32'/%3E%3Ccircle cx='70' cy='70' r='5' fill='%23c9a24b' fill-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%, 100% 100%, 140px 140px;
   }
 
   .main-wrapper {
@@ -351,8 +354,38 @@
     flex-direction: column;
     justify-content: center;
     padding: 0.6vh 0;
-    transition: opacity 0.45s ease;
     overflow: hidden;
+    position: relative;
+  }
+
+  .notice-roll-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    will-change: transform, opacity;
+  }
+
+  @keyframes creditsRollUp {
+    0% {
+      transform: translateY(95%);
+      opacity: 0.15;
+    }
+    12% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-95%);
+      opacity: 0.15;
+    }
+  }
+
+  .notice-roll-inner.rolling {
+    animation-name: creditsRollUp;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
   }
 
   .notice-title {
@@ -484,6 +517,37 @@
   .prayer-row.active-adhan {
     background: linear-gradient(90deg, rgba(201, 162, 75, 0.35) 0%, rgba(14, 79, 88, 0.22) 100%);
     border: 2px solid var(--gold-dark);
+  }
+
+  .dzuma-friday-note {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 1.5vw 1.1vh 1.5vw;
+    padding: 0.85vh 1.2vw;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(201, 162, 75, 0.20) 0%, rgba(14, 79, 88, 0.12) 50%, rgba(201, 162, 75, 0.20) 100%);
+    border: 1px solid rgba(140, 107, 34, 0.48);
+    color: var(--teal-dark);
+    font-size: clamp(0.9rem, 1.3vw, 1.45rem);
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(140, 107, 34, 0.10);
+  }
+
+  .dzuma-friday-note.visible {
+    display: flex;
+  }
+
+  .dzuma-friday-note span.badge-petak {
+    background: var(--gold-dark);
+    color: #fff;
+    font-size: clamp(0.75rem, 0.95vw, 1.05rem);
+    padding: 2px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
 
   .prayer-name-bs {
@@ -697,6 +761,42 @@
     gap: 10px;
   }
 
+  .notice-item-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-edit {
+    background: #e4f0f1;
+    color: var(--teal-dark);
+    border: 1px solid #a7ccd0;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-edit:hover {
+    background: #cfe5e8;
+  }
+
+  .notice-edit-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .notice-edit-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+
   .btn-primary {
     background: var(--teal-dark);
     color: #fff;
@@ -827,9 +927,11 @@
           </div>
         </div>
         <div class="notice-body" id="noticeBody">
-          <div class="notice-title" id="noticeTitle">Dobrodošli u Gazijsku džamiju — Džemat Kiseljak</div>
-          <div class="notice-text" id="noticeText">Molimo džematlije da prije ulaska u džamiju isključe zvuk na mobilnim telefonima i popune prve safove.</div>
-          <div class="notice-source" id="noticeSource">Džematski odbor Kiseljak — MIZ Srebrenik</div>
+          <div class="notice-roll-inner" id="noticeRollInner">
+            <div class="notice-title" id="noticeTitle">Dobrodošli u Gazijsku džamiju — Džemat Kiseljak</div>
+            <div class="notice-text" id="noticeText">Molimo džematlije da prije ulaska u džamiju isključe zvuk na mobilnim telefonima i popune prve safove.</div>
+            <div class="notice-source" id="noticeSource">Džematski odbor Kiseljak — MIZ Srebrenik</div>
+          </div>
         </div>
         <div class="notice-dots" id="noticeDots"></div>
       </section>
@@ -872,6 +974,10 @@
           <span class="prayer-time" id="time-jacija">--:--</span>
           <span class="prayer-name-ar" id="ar-jacija">العشاء</span>
         </div>
+      </div>
+      <div class="dzuma-friday-note" id="dzumaFridayNote">
+        <span class="badge-petak">Džuma petkom</span>
+        <span id="dzumaFridayNoteText">Ezan i hutba u 12:00 • Džuma-namaz u 12:30</span>
       </div>
     </aside>
   </div>
@@ -953,6 +1059,10 @@
               <input type="time" id="inp-dzuma-time" value="12:30">
             </div>
             <div class="field-group">
+              <label>Automatska napomena petkom (ostavi prazno za automatski tekst)</label>
+              <input type="text" id="inp-dzuma-note" placeholder="Automatski: Ezan i hutba / vrijeme džume">
+            </div>
+            <div class="field-group">
               <label>Korekcija hidžretskog datuma (dani)</label>
               <input type="number" id="inp-hijri-offset" min="-3" max="3" value="0">
             </div>
@@ -1005,7 +1115,7 @@
           <div class="grid-2" style="margin-bottom: 12px;">
             <div class="field-group">
               <label>Brzina smjene slajdova (sekunde)</label>
-              <input type="number" id="inp-slide-sec" min="4" max="60" value="10">
+              <input type="number" id="inp-slide-sec" min="4" max="60" value="18">
             </div>
           </div>
 
@@ -1078,10 +1188,11 @@
     jacijaMode: "jacija",
     dzumaMode: "takvim",
     dzumaTime: "12:30",
+    dzumaNote: "",
     hijriOffset: 0,
     hijriAfterMaghrib: "yes",
     soundAlert: "off",
-    slideSeconds: 10,
+    slideSeconds: 18,
     customVaktijaData: null,
     izLogoDataUrl: "",
     mosqueLogoDataUrl: "",
@@ -1122,7 +1233,7 @@
 
   function loadState() {
     try {
-      const saved = localStorage.getItem("vaktija_kiseljak_srebrenik_v4");
+      const saved = localStorage.getItem("vaktija_kiseljak_srebrenik_v7");
       if (saved) {
         const parsed = JSON.parse(saved);
         return {
@@ -1138,7 +1249,7 @@
 
   function saveState() {
     try {
-      localStorage.setItem("vaktija_kiseljak_srebrenik_v4", JSON.stringify(state));
+      localStorage.setItem("vaktija_kiseljak_srebrenik_v7", JSON.stringify(state));
     } catch (e) {}
   }
 
@@ -1286,12 +1397,24 @@
     document.getElementById("time-jacija").textContent = activeTimes.jacija;
 
     const isFriday = now.getDay() === 5;
+    const dzumaNoteEl = document.getElementById("dzumaFridayNote");
+    const dzumaNoteTextEl = document.getElementById("dzumaFridayNoteText");
     if (isFriday && state.dzumaMode !== "podne") {
       document.getElementById("label-podne").textContent = "Džuma";
       document.getElementById("ar-podne").textContent = "الجمعة";
+      if (dzumaNoteEl && dzumaNoteTextEl) {
+        const customNote = (state.dzumaNote || "").trim();
+        dzumaNoteTextEl.textContent = customNote
+          ? customNote
+          : `Ezan i hutba nastupaju u ${activeTimes.podne} • Molimo džematlije da dođu ranije`;
+        dzumaNoteEl.classList.add("visible");
+      }
     } else {
       document.getElementById("label-podne").textContent = "Podne";
       document.getElementById("ar-podne").textContent = "الظهر";
+      if (dzumaNoteEl) {
+        dzumaNoteEl.classList.remove("visible");
+      }
     }
 
     if (state.jacijaMode === "teravija") {
@@ -1384,23 +1507,34 @@
     document.getElementById("countdownTimer").textContent = `${ch}:${cm}:${cs}`;
   }
 
-  /* SLIDER OBAVIJESTI I HADISA */
+  /* SLIDER OBAVIJESTI I HADISA — KRETANJE ODOZDO PREMA GORE KAO ŠPICA FILMA */
+  function applyNoticeContent(item) {
+    document.getElementById("noticeCategory").textContent = item.category || "OBAVIJEST";
+    document.getElementById("noticeTitle").textContent = item.title || "";
+    document.getElementById("noticeText").textContent = item.text || "";
+    const srcEl = document.getElementById("noticeSource");
+    srcEl.textContent = item.source || "";
+    srcEl.style.display = item.source ? "block" : "none";
+  }
+
+  function startCreditsRoll(durationSec) {
+    const rollEl = document.getElementById("noticeRollInner");
+    if (!rollEl) return;
+    rollEl.classList.remove("rolling");
+    rollEl.style.animationDuration = `${durationSec}s`;
+    rollEl.style.animationPlayState = slidePaused ? "paused" : "running";
+    void rollEl.offsetWidth;
+    rollEl.classList.add("rolling");
+  }
+
   function renderNotice(idx) {
     if (!state.notices.length) return;
     currentSlide = (idx + state.notices.length) % state.notices.length;
     const item = state.notices[currentSlide];
 
-    const body = document.getElementById("noticeBody");
-    body.style.opacity = "0.2";
-    setTimeout(() => {
-      document.getElementById("noticeCategory").textContent = item.category || "OBAVIJEST";
-      document.getElementById("noticeTitle").textContent = item.title || "";
-      document.getElementById("noticeText").textContent = item.text || "";
-      const srcEl = document.getElementById("noticeSource");
-      srcEl.textContent = item.source || "";
-      srcEl.style.display = item.source ? "block" : "none";
-      body.style.opacity = "1";
-    }, 140);
+    applyNoticeContent(item);
+    const durationSec = Math.max(5, (state.slideSeconds || 14) * 0.7);
+    startCreditsRoll(durationSec);
 
     const dotsContainer = document.getElementById("noticeDots");
     dotsContainer.innerHTML = "";
@@ -1417,11 +1551,12 @@
 
   function restartSliderTimer() {
     if (slideInterval) clearInterval(slideInterval);
+    const durationSec = Math.max(5, (state.slideSeconds || 14) * 0.7);
     slideInterval = setInterval(() => {
       if (!slidePaused && state.notices.length > 1) {
         renderNotice(currentSlide + 1);
       }
-    }, Math.max(4, state.slideSeconds) * 1000);
+    }, durationSec * 1000);
   }
 
   document.getElementById("prevNoticeBtn").addEventListener("click", () => {
@@ -1437,6 +1572,10 @@
   document.getElementById("pauseNoticeBtn").addEventListener("click", (e) => {
     slidePaused = !slidePaused;
     e.currentTarget.innerHTML = slidePaused ? "&#9654;" : "&#10074;&#10074;";
+    const rollEl = document.getElementById("noticeRollInner");
+    if (rollEl) {
+      rollEl.style.animationPlayState = slidePaused ? "paused" : "running";
+    }
   });
 
   /* CIJELI EKRAN & WAKE LOCK */
@@ -1493,25 +1632,96 @@
   let pendingIzLogo = null;
   let pendingMosqueLogo = null;
 
+  let editingNoticeIndex = null;
+
+  const NOTICE_CATEGORIES = ["HADIS DANA", "OBAVIJEST", "DŽEMATSKA VIJEST", "INFORMACIJA"];
+
   function renderNoticesEditor() {
     const list = document.getElementById("noticesEditorList");
     list.innerHTML = "";
     draftNotices.forEach((n, index) => {
       const div = document.createElement("div");
       div.className = "notice-item-editor";
-      div.innerHTML = `
-        <div>
-          <span style="font-size:0.75rem; font-weight:700; color:#0e4f58; background:#e4f0f1; padding:2px 8px; border-radius:99px;">${escapeHtml(n.category)}</span>
-          <strong style="margin-left:6px; font-size:0.95rem;">${escapeHtml(n.title)}</strong>
-          <p style="font-size:0.86rem; color:#334e52; margin-top:4px;">${escapeHtml(n.text)}</p>
-          ${n.source ? `<small style="color:#627d82; font-style:italic;">${escapeHtml(n.source)}</small>` : ""}
-        </div>
-        <button type="button" class="btn-danger">Ukloni</button>
-      `;
-      div.querySelector("button").addEventListener("click", () => {
-        draftNotices.splice(index, 1);
-        renderNoticesEditor();
-      });
+
+      if (editingNoticeIndex === index) {
+        const optionsHtml = NOTICE_CATEGORIES.map(cat =>
+          `<option value="${escapeHtml(cat)}" ${n.category === cat ? "selected" : ""}>${escapeHtml(cat)}</option>`
+        ).join("");
+
+        div.innerHTML = `
+          <div class="notice-edit-form">
+            <div class="grid-2">
+              <div class="field-group">
+                <label>Kategorija</label>
+                <select class="edit-notice-cat">${optionsHtml}</select>
+              </div>
+              <div class="field-group">
+                <label>Naslov</label>
+                <input type="text" class="edit-notice-title" value="${escapeHtml(n.title)}">
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Tekst obavijesti / hadisa</label>
+              <textarea class="edit-notice-text" rows="2">${escapeHtml(n.text)}</textarea>
+            </div>
+            <div class="field-group">
+              <label>Izvor / Potpis (opcionalno)</label>
+              <input type="text" class="edit-notice-source" value="${escapeHtml(n.source || "")}">
+            </div>
+            <div class="notice-edit-actions">
+              <button type="button" class="btn-secondary btn-cancel-edit">Odustani</button>
+              <button type="button" class="btn-primary btn-save-edit" style="padding: 6px 14px; font-size: 0.85rem;">Sačuvaj stavku</button>
+            </div>
+          </div>
+        `;
+
+        div.querySelector(".btn-cancel-edit").addEventListener("click", () => {
+          editingNoticeIndex = null;
+          renderNoticesEditor();
+        });
+
+        div.querySelector(".btn-save-edit").addEventListener("click", () => {
+          const newCat = div.querySelector(".edit-notice-cat").value;
+          const newTitle = div.querySelector(".edit-notice-title").value.trim();
+          const newText = div.querySelector(".edit-notice-text").value.trim();
+          const newSource = div.querySelector(".edit-notice-source").value.trim();
+          if (!newTitle && !newText) return;
+          draftNotices[index] = {
+            category: newCat,
+            title: newTitle || newCat,
+            text: newText,
+            source: newSource
+          };
+          editingNoticeIndex = null;
+          renderNoticesEditor();
+        });
+      } else {
+        div.innerHTML = `
+          <div>
+            <span style="font-size:0.75rem; font-weight:700; color:#0e4f58; background:#e4f0f1; padding:2px 8px; border-radius:99px;">${escapeHtml(n.category)}</span>
+            <strong style="margin-left:6px; font-size:0.95rem;">${escapeHtml(n.title)}</strong>
+            <p style="font-size:0.86rem; color:#334e52; margin-top:4px;">${escapeHtml(n.text)}</p>
+            ${n.source ? `<small style="color:#627d82; font-style:italic;">${escapeHtml(n.source)}</small>` : ""}
+          </div>
+          <div class="notice-item-actions">
+            <button type="button" class="btn-edit">Uredi</button>
+            <button type="button" class="btn-danger">Ukloni</button>
+          </div>
+        `;
+
+        div.querySelector(".btn-edit").addEventListener("click", () => {
+          editingNoticeIndex = index;
+          renderNoticesEditor();
+        });
+
+        div.querySelector(".btn-danger").addEventListener("click", () => {
+          draftNotices.splice(index, 1);
+          if (editingNoticeIndex === index) editingNoticeIndex = null;
+          else if (editingNoticeIndex !== null && editingNoticeIndex > index) editingNoticeIndex--;
+          renderNoticesEditor();
+        });
+      }
+
       list.appendChild(div);
     });
   }
@@ -1541,6 +1751,7 @@
     document.getElementById("inp-jacija-mode").value = state.jacijaMode;
     document.getElementById("inp-dzuma-mode").value = state.dzumaMode;
     document.getElementById("inp-dzuma-time").value = state.dzumaTime;
+    document.getElementById("inp-dzuma-note").value = state.dzumaNote || "";
     document.getElementById("inp-hijri-offset").value = state.hijriOffset;
     document.getElementById("inp-hijri-after-maghrib").value = state.hijriAfterMaghrib;
     document.getElementById("inp-sound-alert").value = state.soundAlert;
@@ -1554,6 +1765,7 @@
     document.getElementById("inp-mosque-logo").value = "";
     syncTimeInputsDisabled();
 
+    editingNoticeIndex = null;
     draftNotices = JSON.parse(JSON.stringify(state.notices));
     renderNoticesEditor();
     document.getElementById("settingsModal").classList.add("open");
@@ -1674,10 +1886,11 @@
     state.jacijaMode = document.getElementById("inp-jacija-mode").value;
     state.dzumaMode = document.getElementById("inp-dzuma-mode").value;
     state.dzumaTime = document.getElementById("inp-dzuma-time").value || "12:30";
+    state.dzumaNote = document.getElementById("inp-dzuma-note").value.trim();
     state.hijriOffset = parseInt(document.getElementById("inp-hijri-offset").value, 10) || 0;
     state.hijriAfterMaghrib = document.getElementById("inp-hijri-after-maghrib").value;
     state.soundAlert = document.getElementById("inp-sound-alert").value;
-    state.slideSeconds = parseInt(document.getElementById("inp-slide-sec").value, 10) || 10;
+    state.slideSeconds = parseInt(document.getElementById("inp-slide-sec").value, 10) || 18;
 
     if (pendingJsonData) state.customVaktijaData = pendingJsonData;
     if (pendingIzLogo !== null) state.izLogoDataUrl = pendingIzLogo;
